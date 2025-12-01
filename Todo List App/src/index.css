@@ -1,0 +1,81 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --primary: #3b82f6;
+  --border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  padding: 2rem 1rem;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.app-header { text-align: center; margin-bottom: 1.5rem; }
+.app-header h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+.app-header p { margin: 0; color: var(--muted); }
+
+.todo-form {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: var(--text);
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+
+.summary { display: flex; gap: 1rem; color: var(--muted); margin: 0.25rem 0 1rem; }
+
+.todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+
+.todo-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; background: #0b1220; border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.8rem 1rem;
+}
+
+.todo-item label { display: flex; align-items: center; gap: 0.75rem; }
+.todo-item input[type="checkbox"] { width: 18px; height: 18px; }
+.todo-item.completed span { text-decoration: line-through; color: var(--muted); }
+
+.icon-button { background: transparent; color: var(--muted); border: none; cursor: pointer; font-size: 1.1rem; }
+.icon-button:hover { color: #fda4af; }
+
+.empty { color: var(--muted); text-align: center; padding: 1rem; }
+
+@media (max-width: 600px) {
+  .todo-form { flex-direction: column; }
+}
